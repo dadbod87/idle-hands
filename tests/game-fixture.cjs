@@ -24,7 +24,8 @@ async function installGameFixture(page,options={}) {
   const token=btoa(JSON.stringify({alg:'HS256',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:id,role:'authenticated',exp}))+'.fixture';
   if(seedSession)localStorage.setItem('sb-wbakpxbvqxppqbrwuokp-auth-token',JSON.stringify({access_token:token,refresh_token:'isolated-fixture',expires_at:exp,expires_in:3600,token_type:'bearer',user:{id,is_anonymous:false,aud:'authenticated',role:'authenticated'}}));
   if(localStorage.getItem('ih_muted')===null)localStorage.setItem('ih_muted','1');
-  if(!releaseNotes)localStorage.setItem('ih_release_notes_'+id,JSON.stringify(releaseNotesId));
+  const chapter=Math.max(0,Math.min(4,Math.floor((Date.now()-Date.parse('2026-12-12T00:00Z'))/604800000)));
+  if(!releaseNotes)localStorage.setItem('ih_release_notes_'+id,JSON.stringify(releaseNotesId+(chapter?'.'+chapter:'')));
  },{id:player.id,releaseNotesId,releaseNotes:!!options.releaseNotes,seedSession:options.seedSession!==false});
  await page.routeWebSocket('**/wbakpxbvqxppqbrwuokp.supabase.co/**', ws=>options.liveBus?options.liveBus.connect(ws):ws.close());
  await page.route('https://wbakpxbvqxppqbrwuokp.supabase.co/**',async route=>{

@@ -70,7 +70,7 @@ jobs:
       - name: Weekly Race walkthroughs
         run: npx playwright test tests/weekly-race-ui.spec.cjs --max-failures=1 --reporter=line
       - name: Release notices and effect customization walkthroughs
-        run: npx playwright test tests/release-notes.spec.cjs tests/effect-customization.spec.cjs --max-failures=1 --reporter=line
+        run: npx playwright test tests/winter.spec.cjs tests/release-notes.spec.cjs tests/effect-customization.spec.cjs --max-failures=1 --reporter=line
       - name: Grouped customization and free unequip walkthroughs
         run: npx playwright test tests/appearance-ui.spec.cjs --max-failures=1 --reporter=line
       - name: Deliberate touch and next-week walkthroughs
@@ -157,12 +157,14 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f tests/next-week-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/office-depth-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/project-pacing-contract.sql
+          psql -v ON_ERROR_STOP=1 -f tests/winter-post.sql
           psql -v ON_ERROR_STOP=1 -f tests/recordbook-boutique-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/appearance-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/weekly-race-contract.sql
           psql -v ON_ERROR_STOP=1 -v journal_first=true -f tests/next-week-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/office-depth-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/project-pacing-contract.sql
+          psql -v ON_ERROR_STOP=1 -f tests/winter-post.sql
           psql -v ON_ERROR_STOP=1 -f tests/recordbook-boutique-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/appearance-contract.sql
           psql -v ON_ERROR_STOP=1 -f tests/weekly-race-contract.sql

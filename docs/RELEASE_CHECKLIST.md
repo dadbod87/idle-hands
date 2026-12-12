@@ -137,3 +137,8 @@ Passing this CI gate does NOT mean the browser or real RPC flows were tested. Ne
 - [ ] Verify the wallet animation and rate label share office bonuses, event timing and the current office timezone.
 - [ ] Run the cutoff contract against the guarded SQL in a disposable database. Verify cap limits, final standings before wipe, no-wipe boundary splitting, repeat calls and a delayed rollover.
 - [ ] Verify the installed function definitions and grants read-only. Installation must not call rollover or write to player rows.
+
+## Build 209
+- [ ] Preserve historical project-pacing tests on the legacy installer. Run winter-post.sql on both paths for the new defaults (15/2/4, 36/3/4), stale requests, privacy and archive.
+- [ ] Verify chapter rollovers, re-opening dated patch notes, Resale, HR, correct and incorrect answers, one-entry quiz and all responsive widths.
+- [ ] Install only the additive holiday migration, check current project unchanged, then merge and verify Vercel and live bytes.

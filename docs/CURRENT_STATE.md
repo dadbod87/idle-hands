@@ -1,3 +1,13 @@
+# Build 209 — Christmas at the office · Dec 11, 2026
+
+Original game only, based on 29a58e1. Winter Post opens with the release. The invite page, foyer, offices and UI use original cutout art. Regular floor and controls keep their updated finish after Jan 8. The chapter changes Friday at 4 PM Pacific on Dec 18, Dec 25, Jan 1 and closes Jan 8, 2027. Help → What's new and Office hub → Patch notes reopen the dated history. Acknowledgements are per browser/player/build/chapter. The first Friday is a partial chapter.
+
+The new office_post RPC is independent of the earnings loop. Each chapter offers a parcel clue per Pacific date, a shared relay, changeable ballot, community reveals at 5/8/12 deliveries, and one three-question Wednesday-to-Friday contest with shared ranks. Personal cards persist, with a gold star at three dates. View earlier ballot results, desk compliments and a personal prior-week race sample in the album. Historical samples can be absent. No wallet data is shared. Project defaults for newly created weeks become 15/2/4 and 36/3/4. Existing thresholds and awards stay frozen. Resale discounts before rounding. HR shows the server’s four-hour wait. Today previews estimated contract payouts.
+
+Release order: green regression jobs, install supabase/migrations/20261212040000_holiday_post.sql once, verify grants, defaults and unchanged current goal, then publish the frontend and verify the served page. For rollback restore the prior frontend and revert only new project defaults to 36/3/4 and 60/5/6. Keep the private records and already-created projects. Never reset live player data.
+
+Checks during development: isolated Chromium at 390, 844 and 1440 widths, gallery and login, parcel and relay, vote and patch history. Disposable PostgreSQL-compatible local fixture covered postmarks, two actors, stale week rejection, quiz replay, project dates and archive. See the PR’s exact-revision checks for final results. No hosted player transactions or physical-phone testing.
+
 # Build 208 — Busywork adds up
 
 The running wallet estimate now uses the same shared office fund, streak, time-zone and event calculations as the earnings label. The next animation frame starts at the server receipt boundary. Balances continue to settle on the server.
