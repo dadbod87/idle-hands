@@ -14,7 +14,7 @@ const has = t => assert(src.includes(t), 'Required feature missing: '+t);
  'funTab==="daily"','funTab==="lounge"','funTab==="awards"',
  'While you were out','Incident report','function noraDrinksAt',
  'api.restructure()','setPrices(null); api.allPrices().then(setPrices)',
- 'Math.ceil(costOf(it, have) * (me?.dept === "resale" ? 0.9 : 1))'
+ 'costOf(it,have,me?.dept)'
 ].forEach(has);
 const fragment = (a,b) => {
  const i=src.indexOf(a),j=src.indexOf(b,i);
@@ -37,7 +37,7 @@ assert(context.fun(ts+604800000).loungeStatus);
 context.setGrowth(1.35);
 assert.equal(context.cost({cost:100},0),100,'Seniority resets item cost when ownership zero');
 assert.equal(context.cost({cost:100},1),135,'Owned staff price growth');
-assert.equal(Math.ceil(context.cost({cost:100},0)*0.9),90,'Resale discount');
+assert.equal(context.cost({cost:100},0,'resale'),90,'Resale discount');
 const castStart=src.indexOf('const OFFICE_CAST='),castEnd=src.indexOf(';\nfunction officeVisitorAt',castStart);
 assert(castStart>=0 && castEnd>castStart);
 const cast=JSON.parse(src.slice(castStart+'const OFFICE_CAST='.length,castEnd));
@@ -159,3 +159,5 @@ wallet.clock += 11000;
 wallet.scheduled();
 assert(Math.abs(wallet.projected - 64) < 1e-9, 'a suspended tab leaves elapsed offline time for the server');
 console.log('PASS Busywork animation: actual rate parity, settlement boundary and suspended tab');
+
+for(const [have,cost] of [[2,25],[5,61],[8,149]])assert.equal(context.cost({cost:15},have,'resale'),cost);

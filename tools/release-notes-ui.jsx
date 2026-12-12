@@ -1,6 +1,15 @@
 // Update this manifest for every player-facing release. Acknowledgement is local
 // to this player/browser, never an economic action or a claim of cross-device sync.
 const RELEASE_NOTES = {
+ id: "209", title: "Christmas at the office",
+ changes: [
+  ["Four Fridays, four postcards", "One delivery earns this chapter’s card. Three different dates add a gold star. Your album survives the Friday reset."],
+  ["Wednesday desk dash", "Answer three questions from Wednesday through Friday at 4 PM Pacific. No timer or Busywork advantage. Ties share first place."],
+  ["A smaller crew", "The current project keeps its targets. From Dec 18, two people can finish a team project over four days."],
+  ["Check your desk", "Send free compliments, compare your pace with last week, see the Seniority wait and preview contract payouts. Resale now rounds prices once."]
+ ]
+};
+const LEGACY_NOTES = {
  id: "208",
  title: "Busywork adds up",
  changes: [
@@ -37,15 +46,31 @@ const RELEASE_NOTES = {
   ["Season records and safer purchases", "The record book keeps complete final standings from preserved seasons, ties and personal bests. Quotes, errors and retries are clearer, and repeated requests do not duplicate confirmed purchases."]
  ]
 };
-function releaseNotesSeen(player){
- try{return JSON.parse(localStorage.getItem('ih_release_notes_'+player))===RELEASE_NOTES.id;}catch{return false;}
+const CHAPTERS=[
+ {short:"Dec 11–18",date:"December 11, 2026",title:"Christmas at the office",body:"The printer is running for mayor. Find Winter Post in Office hub or at the printer. Solve today’s clue, cast a ballot and leave a parcel for someone else."},
+ {short:"Dec 18–25",date:"December 18, 2026 · 4 PM Pacific",title:"Operation Secret Santa",body:"A suspicious gift just arrived. Vote on who opens it and collect the stocking. New team projects now need 15 contributions, two people and four Pacific dates. Stretch takes 36, three and four."},
+ {short:"Dec 25–Jan 1",date:"December 25, 2026 · 4 PM Pacific",title:"The Great Chair Heist",body:"The good chair has a passport. Decide where it went and earn the Golden Caster. Check the album for the Secret Santa verdict."},
+ {short:"Jan 1–8",date:"January 1, 2027 · 4 PM Pacific",title:"New Year, Same Mug",body:"Our last winter chapter starts today. Vote on the mug’s demands, collect its postcard and finish the last relay before January 8."},
+ {short:"Jan 8",date:"January 8, 2027 · 4 PM Pacific",title:"Winter Post results",body:"The decorations have come down. Find your postcards, stars and the final vote in Office hub → Postcard album. Desk compliments and personal race comparisons stay open."}
+];
+function patchIndex(ep){return Math.max(0,Math.min(ep,CHAPTERS.length-1));}
+function patchId(ep){return RELEASE_NOTES.id+(patchIndex(ep)?'.'+patchIndex(ep):'');}
+function releaseNotesSeen(player,id){
+ try{return JSON.parse(localStorage.getItem('ih_release_notes_'+player))===id;}catch{return false;}
 }
-function ReleaseNotes({onClose}){
- return <Modal label="What's new" onClose={onClose}><section data-testid="release-notes">
-  <div className="pg-stamp">What's new · build {RELEASE_NOTES.id}</div><h2>{RELEASE_NOTES.title}</h2>
-  <p>New things to do, lasting progress and more ways to make the office your own.</p>
-  <ul className="pg-helplist">{RELEASE_NOTES.changes.map(([title,body])=><li key={title}><b>{title}</b><br/>{body}</li>)}</ul>
-  <p className="pg-fine">You can reopen this list in Help → What's new. Dismissal is remembered for your player in this browser.</p>
-  <button className="pg-btn primary" style={{minHeight:44}} onClick={onClose}>Got it · back to the office</button>
+function ReleaseNotes({onClose,episode}){
+ const n=patchIndex(episode),current=CHAPTERS[n];
+ return <Modal label="What's new" onClose={onClose}><section className="patch-body" data-testid="release-notes">
+  <div className="patch-head"><PostArt ep={Math.min(n,3)} star={n===4}/><div>PATCH NOTES · BUILD {RELEASE_NOTES.id}<h2>{current.title}</h2></div></div>
+  <p><b>Effective {current.date}</b></p><p>{current.body}</p>
+  {n<4&&<p>Next change · {CHAPTERS[n+1].date}</p>}
+  {n===0&&<ul className="pg-helplist">{RELEASE_NOTES.changes.map(([t,b])=><li key={t}><b>{t}</b><br/>{b}</li>)}</ul>}
+  <p>Reopen anytime from Help → What's new or Office hub → Patch notes.</p>
+  <button className="pg-btn primary" onClick={onClose}>Got it · back to the office</button>
+  <h3>Earlier patch notes</h3>
+  {CHAPTERS.slice(0,n).reverse().map(c=><details key={c.date}><summary>{c.date} · {c.title}</summary><p>{c.body}</p>{c===CHAPTERS[0]&&RELEASE_NOTES.changes.map(([t,b])=><p key={t}><b>{t}</b> {b}</p>)}</details>)}
+  <details><summary>Nov 18, 2026 · Build 208 · Busywork adds up</summary>{LEGACY_NOTES.changes.slice(0,2).map(([t,b])=><p key={t}><b>{t}</b> {b}</p>)}</details>
+  <details><summary>Nov 17, 2026 · Builds 206–207 · Desks and sign-in</summary>{LEGACY_NOTES.changes.slice(2,4).map(([t,b])=><p key={t}><b>{t}</b> {b}</p>)}</details>
+  <details><summary>Through Nov 15, 2026 · Earlier releases</summary>{LEGACY_NOTES.changes.slice(4).map(([t,b])=><p key={t}><b>{t}</b> {b}</p>)}</details>
  </section></Modal>;
 }
